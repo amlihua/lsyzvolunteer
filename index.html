@@ -181,6 +181,48 @@
             font-size: small;
             color: #999;
         }
+
+        /*彩蛋*/
+         #sjb {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+
+   #videoMask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(92vw, 1200px);
+    height: min(92vh, calc(100vw * 9 / 16));
+    max-height: 92vh;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 999;
+  }
+
+  #closeBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font-size: 18px;
+    line-height: 32px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  #closeBtn:hover {
+    background: rgba(255, 0, 0, 0.7);
+  }
     </style>
 </head>
 
@@ -341,21 +383,29 @@
                             </div>
                         </div>
                         <div id="gywm" class="page huanhang column">
-                            <h1 class="biao">关于我们</h1>
-
+                                
+                            <div  id="caidan"><h1 class="biao">关于我们</h1></div>
+                            <div id="videoMask">
+                            <button id="closeBtn">✕</button>
+                            <video id="sjb" controls>
+                            <source src="sjb.mp4" type="video/mp4">
+                            </video>
+                            </div>
+                        </div>
                             <div>
                                 <h3>⭐基本框架</h3>
                                 <div class="center">
                                     <img width="421" height="290" src="kuangjia.PNG">
                                 </div>
                                 <p>&ensp;&ensp;&ensp;&ensp;<b>书记处书记：</b>刘维泰  王铭森  丁雨萱</p>
-                                <p>&ensp;&ensp;&ensp;&ensp;<b>组织委员：</b>杨雨佳  刘涵梦  郭晶晶</p>
+                                <p>&ensp;&ensp;&ensp;&ensp;<b>组织委员：</b>杨雨佳  刘涵梦  郭晶晶  陈子星</p>
                                 <p>&ensp;&ensp;&ensp;&ensp;<b>宣传委员：</b>李子怡  王宵宵  陈文杰</p>
                                 <p>&ensp;&ensp;&ensp;&ensp;<b>国旗护卫队队长：</b>张航</p>
                                 <p>&ensp;&ensp;&ensp;&ensp;<b>摄影部部长：</b>耿林烽</p>
-                                <p>&ensp;&ensp;&ensp;&ensp;<b>文学宣传部部长：</b></p>
+                                <p>&ensp;&ensp;&ensp;&ensp;<b>文学宣传部部长：</b>冯佳琦</p>
                                 <p>&ensp;&ensp;&ensp;&ensp;<b>广播站部长：</b>王佳欣</p>
                             </div>
+                            
 
                             <div class="center">
                                 <img height="180" width="320" src="about1.jpg">
@@ -751,6 +801,22 @@
             document.getElementById("gbz").style.display = "none";
             document.getElementById("hdrc").style.display = "flex";
         }
+
+        const box = document.getElementById('caidan');
+  const mask = document.getElementById('videoMask');
+  const video = document.getElementById('sjb');
+  const closeBtn = document.getElementById('closeBtn');
+
+  box.onclick = function () {
+    mask.style.display = 'block';
+    video.play();
+  };
+
+  closeBtn.onclick = function () {
+    mask.style.display = 'none';
+    video.pause();
+    video.currentTime = 0;
+  };
     </script>
 
 </body>
